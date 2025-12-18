@@ -1,0 +1,20 @@
+{
+  "name": "linkedin-title-automation",
+  "version": "1.0.0",
+  "description": "Automation to extract and validate SSW employee LinkedIn headlines",
+  "main": "index.js",
+  "scripts": {
+    "test": "playwright test",
+    "login": "node linkedin-auth.js",
+    "scrape": "node scrape-employees.js",
+    "scrape-linkedin": "node scrape-linkedin-headlines.js",
+    "validate": "node validate-titles.js"
+  },
+  "keywords": ["playwright", "linkedin", "automation", "ssw"],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@playwright/test": "^1.40.0",
+    "playwright": "^1.40.0"
+  }
+}
