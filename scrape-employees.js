@@ -37,8 +37,8 @@ async function scrapeEmployees() {
       timeout: 60000 
     });
     
-    console.log('Waiting 10 seconds for page to fully load...');
-    await page.waitForTimeout(10000);
+    console.log('Waiting 3 seconds for page to fully load...');
+    await page.waitForTimeout(3000);
     
     console.log('Extracting employee information...');
     
@@ -115,13 +115,30 @@ async function scrapeEmployees() {
       console.log('\n⚠️ No employees found! Check ssw-people-page.png to debug.');
     }
     
-    // Step 1: Visit each SSW profile page to extract LinkedIn URL
-    const employeeData = [];
-    
+    // Load previous results if available
+    let employeeData = [];
+    const outputFile = 'employee-linkedin-data.json';
+    try {
+      const prev = await fs.readFile(outputFile, 'utf-8');
+      employeeData = JSON.parse(prev);
+    } catch (e) {
+      employeeData = [];
+    }
+
+    // Create a map for fast lookup
+    const processedMap = new Map();
+    employeeData.forEach(e => {
+      processedMap.set(e.sswProfileUrl, e);
+    });
+
     for (let i = 0; i < employees.length; i++) {
       const employee = employees[i];
+      // Skip if already processed
+      if (processedMap.has(employee.sswProfileUrl) && processedMap.get(employee.sswProfileUrl).linkedinUrl) {
+        continue;
+      }
       console.log(`\nProcessing ${i + 1}/${employees.length}: ${employee.name}`);
-      
+
       const result = {
         employeeName: employee.name,
         sswProfileUrl: employee.sswProfileUrl,
@@ -130,7 +147,7 @@ async function scrapeEmployees() {
         linkedinHeadline: null,
         error: null
       };
-      
+
       try {
         // Visit the SSW profile page
         console.log(`  Visiting: ${employee.sswProfileUrl}`);
@@ -138,16 +155,16 @@ async function scrapeEmployees() {
           waitUntil: 'domcontentloaded',
           timeout: 30000 
         });
-        
+
         await page.waitForTimeout(2000);
-        
+
         // Extract LinkedIn URL from the profile page
         const linkedinUrl = await page.evaluate(() => {
           // Look for <li class="social linkedin"><a href="...">LinkedIn</a></li>
           const linkedinLi = document.querySelector('li.social.linkedin a, li.linkedin a, a[href*="linkedin.com/in/"]');
           return linkedinLi ? linkedinLi.href : null;
         });
-        
+
         if (linkedinUrl) {
           result.linkedinUrl = linkedinUrl;
           console.log(`  ✓ LinkedIn URL: ${linkedinUrl}`);
@@ -155,101 +172,31 @@ async function scrapeEmployees() {
           result.error = 'No LinkedIn URL found on profile page';
           console.log(`  ✗ No LinkedIn URL found`);
         }
-        
+
       } catch (error) {
         result.error = `Failed to load profile: ${error.message}`;
         console.log(`  ✗ Error: ${error.message}`);
       }
-      
-      employeeData.push(result);
-      
+
+      // Add or update result in employeeData
+      processedMap.set(employee.sswProfileUrl, result);
+      employeeData = Array.from(processedMap.values());
+
+      // Save after each profile
+      await fs.writeFile(
+        outputFile, 
+        JSON.stringify(employeeData, null, 2),
+        'utf-8'
+      );
+      console.log(`  💾 Progress saved`);
+
       // Small delay to avoid rate limiting
       await page.waitForTimeout(1000);
     }
-    
-    /* ===== COMMENTED OUT: LinkedIn scraping (Step 2 - to be enabled later) =====
-    
-    // Step 2: Visit each LinkedIn profile to get their headline
-    for (let i = 0; i < employeeData.length; i++) {
-      const employee = employeeData[i];
-      
-      if (!employee.linkedinUrl) {
-        continue;
-      }
-      
-      console.log(`\nScraping LinkedIn ${i + 1}/${employeeData.length}: ${employee.employeeName}`);
-      
-      try {
-        await page.goto(employee.linkedinUrl, { 
-          waitUntil: 'domcontentloaded',
-          timeout: 30000 
-        });
-        
-        await page.waitForTimeout(2000);
-        
-        const linkedinData = await page.evaluate(() => {
-          // Try multiple selectors for name
-          const nameSelectors = [
-            'h1.text-heading-xlarge',
-            'h1[class*="top-card"]',
-            'h1.inline',
-            '.pv-text-details__left-panel h1'
-          ];
-          
-          let name = null;
-          for (const selector of nameSelectors) {
-            const el = document.querySelector(selector);
-            if (el) {
-              name = el.textContent.trim();
-              break;
-            }
-          }
-          
-          // Try multiple selectors for headline
-          const headlineSelectors = [
-            '.text-body-medium.break-words',
-            '.pv-top-card--list-bullet .text-body-medium',
-            '[class*="top-card"] .text-body-medium',
-            '.pv-text-details__left-panel .text-body-medium'
-          ];
-          
-          let headline = null;
-          for (const selector of headlineSelectors) {
-            const el = document.querySelector(selector);
-            if (el && el.textContent.trim() !== name) {
-              headline = el.textContent.trim();
-              break;
-            }
-          }
-          
-          return { name, headline };
-        });
-        
-        employee.linkedinName = linkedinData.name;
-        employee.linkedinHeadline = linkedinData.headline;
-        
-        console.log(`  ✓ LinkedIn headline: ${linkedinData.headline}`);
-        
-      } catch (error) {
-        console.log(`  ✗ Error: ${error.message}`);
-      }
-      
-      await page.waitForTimeout(1000);
-    }
-    
-    ===== END COMMENTED SECTION ===== */
-    
-    // Save results to JSON
-    const outputFile = 'employee-linkedin-data.json';
-    await fs.writeFile(
-      outputFile, 
-      JSON.stringify(employeeData, null, 2),
-      'utf-8'
-    );
-    
+
     console.log(`\n✓ Saved results to ${outputFile}`);
     console.log(`Total employees: ${employeeData.length}`);
-    console.log(`With LinkedIn data: ${employeeData.filter(e => e.linkedinHeadline).length}`);
+    console.log(`With LinkedIn URLs: ${employeeData.filter(e => e.linkedinUrl).length}`);
     console.log(`Errors: ${employeeData.filter(e => e.error).length}`);
     
   } catch (error) {

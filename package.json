@@ -8,7 +8,7 @@
     "login": "node linkedin-auth.js",
     "scrape": "node scrape-employees.js",
     "scrape-linkedin": "node scrape-linkedin-headlines.js",
-    "validate": "node validate-titles.js"
+    "validate": "node data-processor.js"
   },
   "keywords": ["playwright", "linkedin", "automation", "ssw"],
   "author": "",

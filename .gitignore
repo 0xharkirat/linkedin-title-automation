@@ -1,6 +1,8 @@
 node_modules/
 *.json
 !package.json
+!data.json
+!employee-linkedin-data.json
 .env
 playwright-report/
 test-results/
