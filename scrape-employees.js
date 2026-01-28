@@ -7,8 +7,9 @@ const path = require('path');
  * and their LinkedIn headlines
  */
 async function scrapeEmployees() {
+  const headed = process.env.HEADED === '1' || process.env.HEADED === 'true';
   const browser = await chromium.launch({ 
-    headless: false // Set to true for production
+    headless: !headed
   });
   
   // Check if authentication state exists
@@ -57,6 +58,24 @@ async function scrapeEmployees() {
       // Process each profile link to find associated employee data
       const processedUrls = new Set();
       
+      function nameFromPeopleUrl(url) {
+        try {
+          const u = new URL(url);
+          const parts = u.pathname.split('/').filter(Boolean);
+          const idx = parts.indexOf('people');
+          if (idx === -1 || !parts[idx + 1]) return '';
+          const slug = parts[idx + 1];
+          // Skip generic pages like /people/alumni
+          if (slug === 'alumni') return '';
+          return slug
+            .split('-')
+            .map(p => (p ? p.charAt(0).toUpperCase() + p.slice(1).toLowerCase() : p))
+            .join(' ');
+        } catch {
+          return '';
+        }
+      }
+
       profileLinks.forEach(link => {
         const href = link.href;
         
@@ -67,21 +86,13 @@ async function scrapeEmployees() {
         
         processedUrls.add(href);
         
-        // Try to find the employee card/container for this link
+        // Prefer a stable name derived from the URL slug.
+        // The page markup contains nested images/HTML that can pollute textContent.
+        const name = nameFromPeopleUrl(href);
+
+        // Find a best-effort container for related links (e.g. LinkedIn icon).
         let container = link.closest('article, div[class*="card"], div[class*="profile"], li');
-        if (!container) {
-          container = link.parentElement;
-        }
-        
-        // Extract name - try multiple approaches
-        let name = '';
-        const nameEl = container.querySelector('h1, h2, h3, h4, h5, [class*="name"], [class*="title"]');
-        if (nameEl) {
-          name = nameEl.textContent.trim();
-        } else {
-          // Fallback to link text or alt text
-          name = link.textContent.trim() || link.querySelector('img')?.alt || '';
-        }
+        if (!container) container = link.parentElement;
         
         // Try to find LinkedIn link in the same container
         let linkedinUrl = '';
@@ -115,9 +126,10 @@ async function scrapeEmployees() {
       console.log('\n⚠️ No employees found! Check ssw-people-page.png to debug.');
     }
     
+    const outputFile = 'employee-linkedin-data.json';
+
     // Load previous results if available
     let employeeData = [];
-    const outputFile = 'employee-linkedin-data.json';
     try {
       const prev = await fs.readFile(outputFile, 'utf-8');
       employeeData = JSON.parse(prev);
@@ -131,22 +143,35 @@ async function scrapeEmployees() {
       processedMap.set(e.sswProfileUrl, e);
     });
 
+    // Ensure we have an entry for every employee and keep employeeName clean/up-to-date.
+    for (const employee of employees) {
+      const existing = processedMap.get(employee.sswProfileUrl);
+      if (existing) {
+        existing.employeeName = employee.name;
+        existing.sswProfileUrl = employee.sswProfileUrl;
+        processedMap.set(employee.sswProfileUrl, existing);
+      } else {
+        processedMap.set(employee.sswProfileUrl, {
+          employeeName: employee.name,
+          sswProfileUrl: employee.sswProfileUrl,
+          linkedinUrl: employee.linkedinUrl || null,
+          linkedinName: null,
+          linkedinHeadline: null,
+          error: null
+        });
+      }
+    }
+
     for (let i = 0; i < employees.length; i++) {
       const employee = employees[i];
-      // Skip if already processed
-      if (processedMap.has(employee.sswProfileUrl) && processedMap.get(employee.sswProfileUrl).linkedinUrl) {
+      const result = processedMap.get(employee.sswProfileUrl);
+
+      // Skip visiting the profile if we already have a LinkedIn URL.
+      if (result && result.linkedinUrl) {
         continue;
       }
-      console.log(`\nProcessing ${i + 1}/${employees.length}: ${employee.name}`);
 
-      const result = {
-        employeeName: employee.name,
-        sswProfileUrl: employee.sswProfileUrl,
-        linkedinUrl: null,
-        linkedinName: null,
-        linkedinHeadline: null,
-        error: null
-      };
+      console.log(`\nProcessing ${i + 1}/${employees.length}: ${employee.name}`);
 
       try {
         // Visit the SSW profile page
@@ -179,7 +204,6 @@ async function scrapeEmployees() {
       }
 
       // Add or update result in employeeData
-      processedMap.set(employee.sswProfileUrl, result);
       employeeData = Array.from(processedMap.values());
 
       // Save after each profile

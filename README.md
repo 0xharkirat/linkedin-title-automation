@@ -59,7 +59,7 @@ This will:
 - Navigate to the SSW people page
 - Extract employee names and SSW profile URLs
 - Visit each SSW profile to get LinkedIn URLs
-- Save results to `raw-data.json`
+- Save results to `employee-linkedin-data.json`
 
 ### 3. Scrape LinkedIn Headlines
 
@@ -70,7 +70,7 @@ npm run scrape-linkedin
 ```
 
 This will:
-- Read the existing `raw-data.json`
+- Read the existing `employee-linkedin-data.json`
 - Visit each LinkedIn profile
 - Extract the name and headline/bio
 - Update the JSON file with the results
@@ -98,7 +98,7 @@ npm run validate
 ```
 
 This will:
-- Read `raw-data.json`
+- Read `employee-linkedin-data.json`
 - Extract names from SSW profile URLs
 - Validate LinkedIn headlines against SSW naming convention
 - Save enhanced data to `data.json`
@@ -205,7 +205,7 @@ The dashboard will automatically show updated data within seconds!
 ### Scraper Settings
 
 Edit `scrape-employees.js` to configure:
-- `headless: false` - Set to `true` for headless mode
+- Default is headless; set `HEADED=1` to run with a visible browser window
 - Timeouts and wait conditions
 - Selectors for different page structures
 
@@ -218,7 +218,7 @@ Edit `data-processor.js` to modify:
 
 ## Output Files
 
-- `raw-data.json` - Raw scraped data from LinkedIn
+- `employee-linkedin-data.json` - Scraped employee + LinkedIn data
 - `data.json` - Processed and validated data (used by dashboard)
 - `index.html` - Web dashboard for viewing results
 
@@ -263,7 +263,7 @@ linkedin-title-automation/
 ├── linkedin-auth.js            # LinkedIn authentication script
 ├── scrape-employees.js         # SSW people scraper
 ├── scrape-linkedin-headlines.js # LinkedIn headline scraper
-├── raw-data.json              # Raw scraped data (gitignored)
+├── employee-linkedin-data.json # Scraped data (gitignored except allowlisted)
 ├── data.json                  # Processed data (gitignored, except on gh-pages)
 ├── package.json               # Node.js configuration
 ├── .gitignore                 # Git ignore rules

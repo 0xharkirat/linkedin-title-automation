@@ -18,8 +18,9 @@ async function saveProgress(employees) {
  * Create browser with authentication
  */
 async function createBrowser() {
+  const headed = process.env.HEADED === '1' || process.env.HEADED === 'true';
   const browser = await chromium.launch({ 
-    headless: false // Set to true for production
+    headless: !headed
   });
   
   const authFile = path.join(__dirname, '.auth', 'linkedin-state.json');

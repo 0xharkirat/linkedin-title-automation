@@ -42,10 +42,19 @@ async function authenticateLinkedIn() {
     });
     
     console.log('Waiting for you to log in...');
-    
-    // Wait for successful login by checking for feed page
-    // This will wait up to 5 minutes for the user to log in
-    await page.waitForURL('**/feed/**', { timeout: 300000 });
+
+    // Wait up to 5 minutes for a successful login.
+    // Using polling instead of waitForURL avoids flaky navigation aborts.
+    const deadline = Date.now() + 300000;
+    while (Date.now() < deadline) {
+      const url = page.url();
+      if (url.includes('/feed')) break;
+      await page.waitForTimeout(1000);
+    }
+
+    if (!page.url().includes('/feed')) {
+      throw new Error('Timeout waiting for LinkedIn feed after login');
+    }
     
     console.log('\n✓ Login successful!');
     
