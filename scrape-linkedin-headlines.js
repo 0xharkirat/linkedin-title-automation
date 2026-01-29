@@ -53,7 +53,11 @@ async function scrapeLinkedInHeadlines() {
   console.log(`Found ${employees.length} employees\n`);
   
   // Filter employees who have LinkedIn URLs but no headline yet (incremental)
-  const employeesToScrape = employees.filter(emp => emp.linkedinUrl && !emp.linkedinHeadline);
+  let employeesToScrape = employees.filter(emp => emp.linkedinUrl && !emp.linkedinHeadline);
+  const limit = Number.parseInt(process.env.LIMIT || '0', 10);
+  if (Number.isFinite(limit) && limit > 0) {
+    employeesToScrape = employeesToScrape.slice(0, limit);
+  }
   console.log(`${employeesToScrape.length} employees need LinkedIn scraping\n`);
   
   if (employeesToScrape.length === 0) {
@@ -100,45 +104,118 @@ async function scrapeLinkedInHeadlines() {
         
         // Extract LinkedIn name and headline
         const linkedinData = await page.evaluate(() => {
-          // Try multiple selectors for name
-          const nameSelectors = [
-            'h1.text-heading-xlarge',
-            'h1[class*="top-card"]',
-            'h1.inline',
-            '.pv-text-details__left-panel h1',
-            'section[class*="top-card"] h1'
-          ];
-          
+          const cleanText = (v) => (v || '').replace(/\s+/g, ' ').trim();
+
+          const isPlausibleName = (text) => {
+            if (!text) return false;
+            if (text.length < 3 || text.length > 80) return false;
+            const lower = text.toLowerCase();
+            const blocked = [
+              'highlights',
+              'about',
+              'featured',
+              'activity',
+              'experience',
+              'education',
+              'skills',
+              'interests'
+            ];
+            if (blocked.includes(lower)) return false;
+            // Simple heuristic: names usually contain a space and no obvious UI words.
+            if (!text.includes(' ')) return false;
+            if (lower.includes('followers') || lower.includes('connections')) return false;
+            return true;
+          };
+
+          const main = document.querySelector('main') || document.body;
+
           let name = null;
-          for (const selector of nameSelectors) {
-            const el = document.querySelector(selector);
-            if (el) {
-              name = el.textContent.trim();
+          let nameEl = null;
+          const nameCandidates = Array.from(main.querySelectorAll('h1, h2'));
+          for (const el of nameCandidates) {
+            const text = cleanText(el.textContent);
+            if (isPlausibleName(text)) {
+              name = text;
+              nameEl = el;
               break;
             }
           }
           
-          // Try multiple selectors for headline
-          const headlineSelectors = [
-            '.text-body-medium.break-words',
-            '.pv-top-card--list-bullet .text-body-medium',
-            '[class*="top-card"] .text-body-medium',
-            '.pv-text-details__left-panel .text-body-medium',
-            'div.text-body-medium:not(.text-body-small)'
-          ];
-          
+          const isPlausibleHeadline = (text) => {
+            if (!text) return false;
+            if (name && text === name) return false;
+            if (text.length < 5) return false;
+            if (text.length > 220) return false;
+            // Avoid obvious non-headline snippets
+            const lower = text.toLowerCase();
+            if (lower.includes('followers') || lower.includes('connections')) return false;
+            if (lower.includes('message') && lower.includes('connect')) return false;
+            return true;
+          };
+
+          const looksLikeHeadline = (text) => {
+            const lower = text.toLowerCase();
+            return (
+              text.includes('|') ||
+              text.includes('@') ||
+              /\sat\s/.test(lower) ||
+              /\bssw\b/.test(lower)
+            );
+          };
+
+          // Prefer headline from the same "top card" area as the name.
           let headline = null;
-          for (const selector of headlineSelectors) {
-            const elements = document.querySelectorAll(selector);
-            for (const el of elements) {
-              const text = el.textContent.trim();
-              // Skip if it's the same as name or empty
-              if (text && text !== name && text.length > 5) {
-                headline = text;
-                break;
+          const allEls = Array.from(main.querySelectorAll('*'));
+          const startIdx = nameEl ? Math.max(0, allEls.indexOf(nameEl)) : 0;
+          const endIdx = Math.min(allEls.length, startIdx + 500);
+          for (let i = startIdx; i < endIdx; i++) {
+            const el = allEls[i];
+            if (!el) continue;
+
+            // Skip headings and buttons/links; headline is usually plain text.
+            const tag = el.tagName;
+            if (tag === 'H1' || tag === 'H2' || tag === 'H3') continue;
+            if (tag === 'BUTTON' || tag === 'A') continue;
+
+            const text = cleanText(el.textContent);
+            if (!text) continue;
+            if (!looksLikeHeadline(text)) continue;
+            if (!isPlausibleHeadline(text)) continue;
+
+            headline = text;
+            break;
+          }
+
+          // Fallback: broader scan for older profile layouts.
+          if (!headline) {
+            const headlineSelectors = [
+              '.text-body-medium.break-words',
+              '.pv-top-card--list-bullet .text-body-medium',
+              '[class*="top-card"] .text-body-medium',
+              '.pv-text-details__left-panel .text-body-medium',
+              'div.text-body-medium:not(.text-body-small)',
+              '[data-test-id*="headline"]',
+              '[aria-label*="Headline" i]'
+            ];
+
+            for (const selector of headlineSelectors) {
+              const elements = document.querySelectorAll(selector);
+              for (const el of elements) {
+                const text = cleanText(el.textContent);
+                if (isPlausibleHeadline(text)) {
+                  headline = text;
+                  break;
+                }
               }
+              if (headline) break;
             }
-            if (headline) break;
+          }
+
+          // Last resort: OG description often matches the visible headline.
+          if (!headline) {
+            const og = document.querySelector('meta[property="og:description"]');
+            const content = cleanText(og?.getAttribute('content'));
+            if (looksLikeHeadline(content) && isPlausibleHeadline(content)) headline = content;
           }
           
           return { name, headline };

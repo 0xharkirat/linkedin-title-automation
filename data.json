@@ -4,7 +4,7 @@
     "sswProfileUrl": "https://www.ssw.com.au/people/adam-cogan/",
     "linkedinUrl": "https://www.linkedin.com/in/adamcogan/",
     "linkedinName": "Adam Cogan",
-    "linkedinHeadline": "SSW Chief Architect  |  Microsoft Regional Director  |  CEO TinaCMS",
+    "linkedinHeadline": "SSW Chief Architect | Microsoft Regional Director | CEO TinaCMS",
     "error": null,
     "name": "Adam Cogan",
     "hasCompanyName": true,
@@ -99,25 +99,25 @@
     "employeeName": "Michael Smedley",
     "sswProfileUrl": "https://www.ssw.com.au/people/michael-smedley/",
     "linkedinUrl": "https://www.linkedin.com/in/michaelsmedley",
-    "linkedinName": "Michael (Alexander) Smedley",
-    "linkedinHeadline": "Full-Stack AI Revenue Leader | n8n Workflows, RAG, Media Production | Head of Sales SSW",
+    "linkedinName": "Michael Smedley",
+    "linkedinHeadline": "Full-Stack AI Revenue Leader | n8n Workflows, RAG, Media Production | SSW Head of Sales",
     "error": null,
     "name": "Michael Smedley",
     "hasCompanyName": true,
-    "followsRule": false,
-    "headlineIssue": "Company name comes after job title (should be: SSW [Title])"
+    "followsRule": true,
+    "headlineIssue": null
   },
   {
     "employeeName": "Penny Walker",
     "sswProfileUrl": "https://www.ssw.com.au/people/penny-walker/",
     "linkedinUrl": "https://www.linkedin.com/in/penny-walker-%F0%9F%96%96-9878b624/",
     "linkedinName": "Penny Walker 🖖",
-    "linkedinHeadline": "QLD State & Marketing Manager at SSW | Recruitment Guru | Certified Scrum Master | We’re hiring!",
+    "linkedinHeadline": "SSW QLD State & Marketing Manager at SSW | Recruitment Guru | Certified Scrum Master | We’re hiring!",
     "error": null,
     "name": "Penny Walker",
     "hasCompanyName": true,
-    "followsRule": false,
-    "headlineIssue": "Company name comes after job title (should be: SSW [Title])"
+    "followsRule": true,
+    "headlineIssue": null
   },
   {
     "employeeName": "Mehmet Ozdemir",
@@ -148,36 +148,36 @@
     "sswProfileUrl": "https://www.ssw.com.au/people/hajir-lesani/",
     "linkedinUrl": "https://www.linkedin.com/in/hajir-lesani/",
     "linkedinName": "Hajir Lesani",
-    "linkedinHeadline": "Solution Architect - DotNet, React/Next js, Azure",
+    "linkedinHeadline": "SSW Solution Architect - DotNet, React/Next js, Azure",
     "error": null,
     "name": "Hajir Lesani",
-    "hasCompanyName": false,
-    "followsRule": false,
-    "headlineIssue": "No company name (SSW) in headline"
+    "hasCompanyName": true,
+    "followsRule": true,
+    "headlineIssue": null
   },
   {
     "employeeName": "Hugo Pernet",
     "sswProfileUrl": "https://www.ssw.com.au/people/hugo-pernet/",
     "linkedinUrl": "https://www.linkedin.com/in/hugo-pernet-b0a3677a/",
     "linkedinName": "Hugo Pernet",
-    "linkedinHeadline": "Full Stack Developer",
+    "linkedinHeadline": "SSW Solution Architect",
     "error": null,
     "name": "Hugo Pernet",
-    "hasCompanyName": false,
-    "followsRule": false,
-    "headlineIssue": "No company name (SSW) in headline"
+    "hasCompanyName": true,
+    "followsRule": true,
+    "headlineIssue": null
   },
   {
     "employeeName": "Jerry Luo",
     "sswProfileUrl": "https://www.ssw.com.au/people/jerry-luo/",
     "linkedinUrl": "https://www.linkedin.com/in/jerry-luo-725168158/",
     "linkedinName": "Jerry Luo",
-    "linkedinHeadline": "Microsoft MVP | Solution Architect at SSW China",
+    "linkedinHeadline": "Microsoft MVP | SSW Solution Architect",
     "error": null,
     "name": "Jerry Luo",
     "hasCompanyName": true,
-    "followsRule": false,
-    "headlineIssue": "Company name comes after job title (should be: SSW [Title])"
+    "followsRule": true,
+    "headlineIssue": null
   },
   {
     "employeeName": "Matt Wicks",
@@ -200,32 +200,32 @@
     "error": null,
     "name": "Gordon Beeming",
     "hasCompanyName": true,
-    "followsRule": false,
-    "headlineIssue": "Company name comes after job title (should be: SSW [Title])"
+    "followsRule": true,
+    "headlineIssue": null
   },
   {
     "employeeName": "Jernej Kavka",
     "sswProfileUrl": "https://www.ssw.com.au/people/jernej-kavka/",
     "linkedinUrl": "https://www.linkedin.com/in/jernejkavka/",
     "linkedinName": "Jernej (JK) Kavka",
-    "linkedinHeadline": "Microsoft AI MVP | Solution Architect at SSW | .NET | EF Core | AI | Azure",
+    "linkedinHeadline": "Microsoft AI MVP | SSW Solution Architect | .NET | EF Core | AI | Azure",
     "error": null,
     "name": "Jernej Kavka",
     "hasCompanyName": true,
-    "followsRule": false,
-    "headlineIssue": "Company name comes after job title (should be: SSW [Title])"
+    "followsRule": true,
+    "headlineIssue": null
   },
   {
     "employeeName": "Calum Simpson",
     "sswProfileUrl": "https://www.ssw.com.au/people/calum-simpson/",
     "linkedinUrl": "https://www.linkedin.com/in/calum-simpson-2171bb120",
     "linkedinName": "Calum Simpson",
-    "linkedinHeadline": "Solution Architect at SSW",
+    "linkedinHeadline": "SSW VP of AI",
     "error": null,
     "name": "Calum Simpson",
     "hasCompanyName": true,
-    "followsRule": false,
-    "headlineIssue": "Company name comes after job title (should be: SSW [Title])"
+    "followsRule": true,
+    "headlineIssue": null
   },
   {
     "employeeName": "Luke Cook",
@@ -256,12 +256,12 @@
     "sswProfileUrl": "https://www.ssw.com.au/people/kosta-madorsky/",
     "linkedinUrl": "https://au.linkedin.com/in/kostamadorsky",
     "linkedinName": "Kosta Madorsky",
-    "linkedinHeadline": "Senior Software Engineer II at SSW",
+    "linkedinHeadline": "SSW Senior Software Engineer II",
     "error": null,
     "name": "Kosta Madorsky",
     "hasCompanyName": true,
-    "followsRule": false,
-    "headlineIssue": "Company name comes after job title (should be: SSW [Title])"
+    "followsRule": true,
+    "headlineIssue": null
   },
   {
     "employeeName": "Rick Su",
@@ -292,36 +292,36 @@
     "sswProfileUrl": "https://www.ssw.com.au/people/ivan-gaiduk/",
     "linkedinUrl": "https://www.linkedin.com/in/18-th/",
     "linkedinName": "Ivan Gaiduk",
-    "linkedinHeadline": "Senior Software Engineer",
+    "linkedinHeadline": "SSW Senior Software Engineer I",
     "error": null,
     "name": "Ivan Gaiduk",
-    "hasCompanyName": false,
-    "followsRule": false,
-    "headlineIssue": "No company name (SSW) in headline"
+    "hasCompanyName": true,
+    "followsRule": true,
+    "headlineIssue": null
   },
   {
     "employeeName": "Jake Bayliss",
     "sswProfileUrl": "https://www.ssw.com.au/people/jake-bayliss/",
     "linkedinUrl": "https://www.linkedin.com/in/jake-bayliss-7b2a77139/",
     "linkedinName": "Jake Bayliss",
-    "linkedinHeadline": "Senior Software Engineer | Azure | .NET | React | Power Platform",
+    "linkedinHeadline": "SSW Senior Software Engineer | Azure | .NET | React",
     "error": null,
     "name": "Jake Bayliss",
-    "hasCompanyName": false,
-    "followsRule": false,
-    "headlineIssue": "No company name (SSW) in headline"
+    "hasCompanyName": true,
+    "followsRule": true,
+    "headlineIssue": null
   },
   {
     "employeeName": "Jim Zheng",
     "sswProfileUrl": "https://www.ssw.com.au/people/jim-zheng/",
     "linkedinUrl": "https://www.linkedin.com/in/jim-zheng-4107a420b/",
     "linkedinName": "Jim Zheng",
-    "linkedinHeadline": "Software Engineer at SSW",
+    "linkedinHeadline": "SSW Software Engineer",
     "error": null,
     "name": "Jim Zheng",
     "hasCompanyName": true,
-    "followsRule": false,
-    "headlineIssue": "Company name comes after job title (should be: SSW [Title])"
+    "followsRule": true,
+    "headlineIssue": null
   },
   {
     "employeeName": "Lu Zhang",
@@ -340,12 +340,12 @@
     "sswProfileUrl": "https://www.ssw.com.au/people/sylvia-huang/",
     "linkedinUrl": "https://www.linkedin.com/in/sylvia-huang-265872119/",
     "linkedinName": "Sylvia (Qianyu) Huang",
-    "linkedinHeadline": "Software Engineer",
+    "linkedinHeadline": "SSW Senior Software Engineer I",
     "error": null,
     "name": "Sylvia Huang",
-    "hasCompanyName": false,
-    "followsRule": false,
-    "headlineIssue": "No company name (SSW) in headline"
+    "hasCompanyName": true,
+    "followsRule": true,
+    "headlineIssue": null
   },
   {
     "employeeName": "Thomas Iwainski",
@@ -376,36 +376,36 @@
     "sswProfileUrl": "https://www.ssw.com.au/people/chris-schultz/",
     "linkedinUrl": "https://www.linkedin.com/in/chris-schultz-sysadmin/",
     "linkedinName": "Chris Schultz",
-    "linkedinHeadline": "Senior Systems Administrator at SSW",
+    "linkedinHeadline": "SSW Senior Systems Administrator | Azure, Microsoft 365, DevOps, Security, Networking",
     "error": null,
     "name": "Chris Schultz",
     "hasCompanyName": true,
-    "followsRule": false,
-    "headlineIssue": "Company name comes after job title (should be: SSW [Title])"
+    "followsRule": true,
+    "headlineIssue": null
   },
   {
     "employeeName": "Kaique Biancatti",
     "sswProfileUrl": "https://www.ssw.com.au/people/kaique-biancatti/",
     "linkedinUrl": "https://www.linkedin.com/in/kikibianc",
     "linkedinName": "Kaíque \"Kiki\" Biancatti",
-    "linkedinHeadline": "VP of Security & Infrastructure @ SSW",
+    "linkedinHeadline": "SSW VP of Security & Infrastructure",
     "error": null,
     "name": "Kaique Biancatti",
     "hasCompanyName": true,
-    "followsRule": false,
-    "headlineIssue": "Company name comes after job title (should be: SSW [Title])"
+    "followsRule": true,
+    "headlineIssue": null
   },
   {
     "employeeName": "Vlad Kireyev",
     "sswProfileUrl": "https://www.ssw.com.au/people/vlad-kireyev/",
     "linkedinUrl": "https://www.linkedin.com/in/vladislavkireyev/",
     "linkedinName": "Vladislav (Vlad) Kireyev",
-    "linkedinHeadline": "Software Developer",
+    "linkedinHeadline": "SSW Software Engineer II",
     "error": null,
     "name": "Vlad Kireyev",
-    "hasCompanyName": false,
-    "followsRule": false,
-    "headlineIssue": "No company name (SSW) in headline"
+    "hasCompanyName": true,
+    "followsRule": true,
+    "headlineIssue": null
   },
   {
     "employeeName": "Andrew Waltos",
@@ -424,12 +424,12 @@
     "sswProfileUrl": "https://www.ssw.com.au/people/brook-jeynes/",
     "linkedinUrl": "https://www.linkedin.com/in/brook-jeynes/",
     "linkedinName": "Brook Jeynes",
-    "linkedinHeadline": "Software Engineer II",
+    "linkedinHeadline": "SSW Software Engineer II",
     "error": null,
     "name": "Brook Jeynes",
-    "hasCompanyName": false,
-    "followsRule": false,
-    "headlineIssue": "No company name (SSW) in headline"
+    "hasCompanyName": true,
+    "followsRule": true,
+    "headlineIssue": null
   },
   {
     "employeeName": "Eli Kent",
@@ -496,24 +496,24 @@
     "sswProfileUrl": "https://www.ssw.com.au/people/thom-wang/",
     "linkedinUrl": "https://www.linkedin.com/in/thom-wang-b8b60b333/",
     "linkedinName": "Thom Wang",
-    "linkedinHeadline": "Software Engineer at SSW",
+    "linkedinHeadline": "SSW Software Engineer II | Front-end, React.js, .Net stuff",
     "error": null,
     "name": "Thom Wang",
     "hasCompanyName": true,
-    "followsRule": false,
-    "headlineIssue": "Company name comes after job title (should be: SSW [Title])"
+    "followsRule": true,
+    "headlineIssue": null
   },
   {
     "employeeName": "Toby Churches",
     "sswProfileUrl": "https://www.ssw.com.au/people/toby-churches/",
     "linkedinUrl": "https://www.linkedin.com/in/tobychurches/",
     "linkedinName": "Toby Churches",
-    "linkedinHeadline": "Software Engineer at SSW Newcastle | University of Newcastle Graduate",
+    "linkedinHeadline": "📍Newcastle based | 🏢 SSW Software Engineer II | 📖 University of Newcastle Graduate",
     "error": null,
     "name": "Toby Churches",
     "hasCompanyName": true,
-    "followsRule": false,
-    "headlineIssue": "Company name comes after job title (should be: SSW [Title])"
+    "followsRule": true,
+    "headlineIssue": null
   },
   {
     "employeeName": "Aman Kumar",
@@ -544,12 +544,12 @@
     "sswProfileUrl": "https://www.ssw.com.au/people/ben-neoh/",
     "linkedinUrl": "https://www.linkedin.com/in/benjaminneoh/",
     "linkedinName": "Benjamin Neoh",
-    "linkedinHeadline": "Azure Consultant | .NET, Azure, DevOps, IAC, Cloud Architecture",
+    "linkedinHeadline": "SSW Software Engineer I Azure Consultant | .NET",
     "error": null,
     "name": "Ben Neoh",
-    "hasCompanyName": false,
-    "followsRule": false,
-    "headlineIssue": "No company name (SSW) in headline"
+    "hasCompanyName": true,
+    "followsRule": true,
+    "headlineIssue": null
   },
   {
     "employeeName": "Caleb Williams",
@@ -568,7 +568,7 @@
     "sswProfileUrl": "https://www.ssw.com.au/people/chloe-lin/",
     "linkedinUrl": "https://www.linkedin.com/in/chloe-lin-8a9028140",
     "linkedinName": "Chloe (Yiyin) Lin",
-    "linkedinHeadline": "SSW Software Engineer  +  🦙 TinaCMS",
+    "linkedinHeadline": "SSW Software Engineer + 🦙 TinaCMS",
     "error": null,
     "name": "Chloe Lin",
     "hasCompanyName": true,
@@ -580,12 +580,12 @@
     "sswProfileUrl": "https://www.ssw.com.au/people/eddie-kranz/",
     "linkedinUrl": "https://www.linkedin.com/in/kranz/",
     "linkedinName": "Eddie Kranz",
-    "linkedinHeadline": "Software Engineer",
+    "linkedinHeadline": "SSW Software Engineer I",
     "error": null,
     "name": "Eddie Kranz",
-    "hasCompanyName": false,
-    "followsRule": false,
-    "headlineIssue": "No company name (SSW) in headline"
+    "hasCompanyName": true,
+    "followsRule": true,
+    "headlineIssue": null
   },
   {
     "employeeName": "Gilles Pothieu",
@@ -616,7 +616,7 @@
     "sswProfileUrl": "https://www.ssw.com.au/people/isaac-lombard/",
     "linkedinUrl": "https://www.linkedin.com/in/isaac-lombard-96377928a/",
     "linkedinName": "Isaac Lombard",
-    "linkedinHeadline": "SSW | Software Engineer I | Angular, .NET, React, UX | Frontend Enthusiast",
+    "linkedinHeadline": "SSW Software Engineer I⠀|⠀Angular, .NET, React, UX⠀|⠀Frontend & AI Enthusiast",
     "error": null,
     "name": "Isaac Lombard",
     "hasCompanyName": true,
@@ -676,36 +676,36 @@
     "sswProfileUrl": "https://www.ssw.com.au/people/sam-maher/",
     "linkedinUrl": "https://www.linkedin.com/in/samuelsmaher/",
     "linkedinName": "Sam Maher",
-    "linkedinHeadline": "Software Developer at SSW",
+    "linkedinHeadline": "SSW Software Developer I",
     "error": null,
     "name": "Sam Maher",
     "hasCompanyName": true,
-    "followsRule": false,
-    "headlineIssue": "Company name comes after job title (should be: SSW [Title])"
+    "followsRule": true,
+    "headlineIssue": null
   },
   {
     "employeeName": "Tino Liu",
     "sswProfileUrl": "https://www.ssw.com.au/people/tino-liu/",
     "linkedinUrl": "https://www.linkedin.com/in/tinoliu/",
     "linkedinName": "Tino Liu",
-    "linkedinHeadline": "Software Engineer at SSW",
+    "linkedinHeadline": "SSW Software Engineer I | 🦬 YakShaver | 🦙 TinaCMS",
     "error": null,
     "name": "Tino Liu",
     "hasCompanyName": true,
-    "followsRule": false,
-    "headlineIssue": "Company name comes after job title (should be: SSW [Title])"
+    "followsRule": true,
+    "headlineIssue": null
   },
   {
     "employeeName": "Willow Lyu",
     "sswProfileUrl": "https://www.ssw.com.au/people/willow-lyu/",
     "linkedinUrl": "https://www.linkedin.com/in/yaqi-lyu-6ba22919/",
-    "linkedinName": null,
-    "linkedinHeadline": null,
+    "linkedinName": "Yaqi (Willow) Lyu",
+    "linkedinHeadline": "SSW Software Engineer I | Former Product Manager with Technical Expertise",
     "error": null,
     "name": "Willow Lyu",
-    "hasCompanyName": false,
-    "followsRule": false,
-    "headlineIssue": "No headline provided"
+    "hasCompanyName": true,
+    "followsRule": true,
+    "headlineIssue": null
   },
   {
     "employeeName": "Zeno Wang",
@@ -736,48 +736,48 @@
     "sswProfileUrl": "https://www.ssw.com.au/people/jayden-alchin/",
     "linkedinUrl": "https://www.linkedin.com/in/jaydenalchin/",
     "linkedinName": "Jayden Alchin",
-    "linkedinHeadline": "Senior UI/UX Designer @ SSW // CSS Wizard & A11Y Warlock",
+    "linkedinHeadline": "SSW Senior UI/UX Designer // CSS Wizard & A11Y Paladin",
     "error": null,
     "name": "Jayden Alchin",
     "hasCompanyName": true,
-    "followsRule": false,
-    "headlineIssue": "Company name comes after job title (should be: SSW [Title])"
+    "followsRule": true,
+    "headlineIssue": null
   },
   {
     "employeeName": "Ken Shi",
     "sswProfileUrl": "https://www.ssw.com.au/people/ken-shi/",
     "linkedinUrl": "https://www.linkedin.com/in/kenshijian/",
     "linkedinName": "Ken Jian Shi",
-    "linkedinHeadline": "Senior UI/UX Designer | User Experience Design | User Interface Design | Usability Testing | Information Architecture",
+    "linkedinHeadline": "SSW Senior UI/UX Designer | User Experience Design | User Interface Design | Usability Testing | Information Architecture",
     "error": null,
     "name": "Ken Shi",
-    "hasCompanyName": false,
-    "followsRule": false,
-    "headlineIssue": "No company name (SSW) in headline"
+    "hasCompanyName": true,
+    "followsRule": true,
+    "headlineIssue": null
   },
   {
     "employeeName": "Tiago Araujo",
     "sswProfileUrl": "https://www.ssw.com.au/people/tiago-araujo/",
     "linkedinUrl": "https://www.linkedin.com/in/tiagov8",
     "linkedinName": "Tiago Araújo",
-    "linkedinHeadline": "UI & UX Designer",
+    "linkedinHeadline": "SSW UI & UX Designer | Helping devs make great-looking, usable apps.",
     "error": null,
     "name": "Tiago Araujo",
-    "hasCompanyName": false,
-    "followsRule": false,
-    "headlineIssue": "No company name (SSW) in headline"
+    "hasCompanyName": true,
+    "followsRule": true,
+    "headlineIssue": null
   },
   {
     "employeeName": "Alex Blum",
     "sswProfileUrl": "https://www.ssw.com.au/people/alex-blum/",
     "linkedinUrl": "https://www.linkedin.com/in/alexanderblumeinfeld/",
     "linkedinName": "Alexander Blum",
-    "linkedinHeadline": "UI/UX Designer @ SSW | Product Designer | Product Strategy",
+    "linkedinHeadline": "SSW UI/UX Designer | Product Designer | Product Strategy",
     "error": null,
     "name": "Alex Blum",
     "hasCompanyName": true,
-    "followsRule": false,
-    "headlineIssue": "Company name comes after job title (should be: SSW [Title])"
+    "followsRule": true,
+    "headlineIssue": null
   },
   {
     "employeeName": "Pravin Kumar",
@@ -796,7 +796,7 @@
     "sswProfileUrl": "https://www.ssw.com.au/people/griffen-edge/",
     "linkedinUrl": "https://www.linkedin.com/in/GriffenEdge/",
     "linkedinName": "Griffen Edge",
-    "linkedinHeadline": "SSW UI/UX Designer | Human-Centred, Data-Driven | Accessible & Inclusive Design Systems",
+    "linkedinHeadline": "SSW UX/UI Designer | Human-Centred, Data-Driven | Accessible & Inclusive Design Systems",
     "error": null,
     "name": "Griffen Edge",
     "hasCompanyName": true,
@@ -842,14 +842,14 @@
   {
     "employeeName": "Lydia Cheng",
     "sswProfileUrl": "https://www.ssw.com.au/people/lydia-cheng/",
-    "linkedinUrl": "https://www.linkedin.com/in/lydia-cheng-083608296/",
+    "linkedinUrl": "https://www.linkedin.com/in/lydiacheng0617/",
     "linkedinName": "Lydia Cheng",
-    "linkedinHeadline": "Video Producer",
+    "linkedinHeadline": "SSW Video Producer | Adobe Premiere Pro | Adobe Photoshop | Adobe After Effect | Azure DevOps",
     "error": null,
     "name": "Lydia Cheng",
-    "hasCompanyName": false,
-    "followsRule": false,
-    "headlineIssue": "No company name (SSW) in headline"
+    "hasCompanyName": true,
+    "followsRule": true,
+    "headlineIssue": null
   },
   {
     "employeeName": "Marcus Irmscher",
@@ -896,20 +896,20 @@
     "error": null,
     "name": "Eve Cogan",
     "hasCompanyName": true,
-    "followsRule": false,
-    "headlineIssue": "Company name comes after job title (should be: SSW [Title])"
+    "followsRule": true,
+    "headlineIssue": null
   },
   {
     "employeeName": "Clara Fang",
     "sswProfileUrl": "https://www.ssw.com.au/people/clara-fang/",
     "linkedinUrl": "https://www.linkedin.com/in/clara-fang-9a0a47175/",
     "linkedinName": "Clara Fang",
-    "linkedinHeadline": "Accountant at SSW | LSE '22 Msc Accounting, Organizations and Institutions",
+    "linkedinHeadline": "SSW Accountant | LSE ’22 Msc Accounting, Organizations and Institutions",
     "error": null,
     "name": "Clara Fang",
     "hasCompanyName": true,
-    "followsRule": false,
-    "headlineIssue": "Company name comes after job title (should be: SSW [Title])"
+    "followsRule": true,
+    "headlineIssue": null
   },
   {
     "employeeName": "Anastasia Cogan",
@@ -927,7 +927,7 @@
     "employeeName": "Marina Gerber",
     "sswProfileUrl": "https://www.ssw.com.au/people/marina-gerber/",
     "linkedinUrl": "https://www.linkedin.com/in/marina-gerber/",
-    "linkedinName": "Marina (Delport) Gerber",
+    "linkedinName": "Marina Gerber",
     "linkedinHeadline": "SSW Office and Property Manager",
     "error": null,
     "name": "Marina Gerber",
@@ -999,22 +999,10 @@
     "employeeName": "Bob Northwind",
     "sswProfileUrl": "https://www.ssw.com.au/people/bob-northwind/",
     "linkedinUrl": "https://www.linkedin.com/company/ssw",
-    "linkedinName": "SSW",
+    "linkedinName": null,
     "linkedinHeadline": null,
     "error": null,
     "name": "Bob Northwind",
-    "hasCompanyName": false,
-    "followsRule": false,
-    "headlineIssue": "No headline provided"
-  },
-  {
-    "employeeName": "Visit our alumni",
-    "sswProfileUrl": "https://www.ssw.com.au/people/alumni/",
-    "linkedinUrl": null,
-    "linkedinName": null,
-    "linkedinHeadline": null,
-    "error": "No LinkedIn URL found on profile page",
-    "name": "Alumni",
     "hasCompanyName": false,
     "followsRule": false,
     "headlineIssue": "No headline provided"
